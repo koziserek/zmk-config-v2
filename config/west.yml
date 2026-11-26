@@ -6,15 +6,19 @@ manifest:
       url-base: https://github.com/badjeff
     - name: nrfconnect
       url-base: https://github.com/nrfconnect
+    - name: koziserek
+      url-base: https://github.com/koziserek
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
-    # ESB split transport (dongle <-> halves over Enhanced ShockBurst)
+    # ESB split transport (dongle <-> halves over Enhanced ShockBurst).
+    # Fork of badjeff's module with a fix for duplicate key releases
+    # (stuck &mmv cursor drift).
     - name: zmk-feature-split-esb
-      remote: badjeff
-      revision: main
+      remote: koziserek
+      revision: fix-duplicate-release
     # patched nRF Connect SDK + nrfxlib required by zmk-feature-split-esb
     - name: sdk-nrf
       remote: badjeff

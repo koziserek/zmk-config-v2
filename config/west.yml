@@ -14,11 +14,14 @@ manifest:
       revision: main
       import: app/west.yml
     # ESB split transport (dongle <-> halves over Enhanced ShockBurst).
-    # Fork of badjeff's module with a fix for duplicate key releases
-    # (stuck &mmv cursor drift).
+    # Fork of badjeff's module with fixes for stuck / duplicated keys
+    # (retry queue fixes + sequence numbered, self-healing key state sync).
+    # NOTE: the fix-stuck-keys branch must be pushed to the fork before
+    # building, and dongle + both halves must be flashed together (the
+    # on-air format of key events changed).
     - name: zmk-feature-split-esb
       remote: koziserek
-      revision: fix-duplicate-release
+      revision: fix-stuck-keys
     # patched nRF Connect SDK + nrfxlib required by zmk-feature-split-esb
     - name: sdk-nrf
       remote: badjeff

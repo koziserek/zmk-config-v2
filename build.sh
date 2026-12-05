@@ -61,13 +61,15 @@ for t in "${targets[@]}"; do
     if [[ $# -gt 0 ]] && [[ ! " $* " == *" $shield "* ]]; then
         continue
     fi
+    # one build dir per board+shield: the dongle shield is built for two boards
+    bdir="build/${shield}-${board%%/*}"
     echo "==> Building $shield ($board)"
-    west build -s zmk/app -d "build/$shield" -b "$board" -p "$pristine" -- \
+    west build -s zmk/app -d "$bdir" -b "$board" -p "$pristine" -- \
         -DSHIELD="$shield" \
         -DZMK_CONFIG="$REPO/config" \
         -DZMK_EXTRA_MODULES="$REPO"
     out="$REPO/firmware/${shield}-${board%%/*}.uf2"
-    cp "build/$shield/zephyr/zmk.uf2" "$out"
+    cp "$bdir/zephyr/zmk.uf2" "$out"
     built+=("$out")
 done
 

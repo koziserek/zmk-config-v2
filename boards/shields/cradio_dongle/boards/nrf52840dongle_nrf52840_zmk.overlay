@@ -1,0 +1,15 @@
+/*
+ * April Brother nRF52840 dongle: run the regulators in LDO mode.
+ *
+ * The Nordic PCA10059 board file turns on the DC/DC converters, which need
+ * inductors on the DCC/DCCH pins. Clones of the dongle don't always fit
+ * them, and the chip then fails to start. LDO mode works on any board; on a
+ * dongle powered from USB the efficiency difference does not matter.
+ */
+&reg0 {
+    status = "disabled";
+};
+
+&reg1 {
+    regulator-initial-mode = <NRF5X_REG_MODE_LDO>;
+};
